@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plant Alert</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <meta name="theme-color" content="#2f6b3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Plant Alert">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>🌱 Plant Alert</h1>
+    <button id="place-btn" class="link" type="button">Set location</button>
+  </header>
+
+  <main>
+    <section id="banner" hidden></section>
+    <section id="plants" aria-live="polite"></section>
+    <button id="add-btn" class="primary" type="button">+ Add a plant</button>
+    <p class="fine" id="footer"></p>
+  </main>
+
+  <!-- Location dialog -->
+  <dialog id="place-dlg">
+    <form method="dialog">
+      <h2>Where's your garden?</h2>
+      <div class="row">
+        <input id="place-q" type="search" placeholder="City or ZIP" autocomplete="off">
+        <button id="place-search" type="button">Search</button>
+      </div>
+      <ul id="place-results" class="results"></ul>
+      <button id="place-gps" type="button" class="link">Use my current location</button>
+      <div class="actions"><button value="cancel">Close</button></div>
+    </form>
+  </dialog>
+
+  <!-- Plant dialog -->
+  <dialog id="plant-dlg">
+    <form id="plant-form" method="dialog">
+      <h2 id="plant-title">Add a plant</h2>
+      <label>Start from
+        <select id="f-preset"></select>
+      </label>
+      <label>Name <input id="f-name" required maxlength="60"></label>
+      <label>Plant when the
+        <select id="f-metric">
+          <option value="tmin">overnight low</option>
+          <option value="tmax">daytime high</option>
+          <option value="soil">soil temperature</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>is at least (°F) <input id="f-threshold" type="number" step="1" required></label>
+        <label>for this many days in a row <input id="f-days" type="number" min="1" max="14" step="1" required></label>
+      </div>
+      <label>Never alert before (optional)
+        <div class="row">
+          <select id="f-nb-m"></select><select id="f-nb-d"></select>
+        </div>
+      </label>
+      <p class="fine" id="f-help"></p>
+      <div class="actions">
+        <button id="f-delete" type="button" class="danger" hidden>Delete</button>
+        <button value="cancel">Cancel</button>
+        <button id="f-save" class="primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
